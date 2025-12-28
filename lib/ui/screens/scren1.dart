@@ -1,66 +1,63 @@
 import 'package:flutter/material.dart';
-import 'package:space/ui/screens/scren2.dart';
+import 'package:space/home_screen/scren2.dart';
 import 'package:space/ui/utils/app_asset.dart';
+import 'package:space/ui/utils/app_routes.dart';
+import 'package:space/ui/utils/app_string.dart';
 import 'package:space/ui/utils/colors.dart';
 import 'package:space/ui/utils/styles.dart';
 
 class login extends StatelessWidget {
-  static const routeName = 'login';
 
   const login({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.black,
-      body: Container(
-        child: Stack(
-          children: [
-            Image.asset(
-              AppAsset.frame1,
-              width: double.infinity,
-              fit: BoxFit.cover,
+      body: Stack(
+        alignment: Alignment.centerLeft,
+        children: [
+          Image.asset(
+            AppAsset.frame1,
+            width: double.infinity,
+            height: double.infinity,
+            fit: BoxFit.cover,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(
+              AppString.exploreTheUniverse,
+              style: AppStyles.white48black,
             ),
-            Column(
-              children: [
-                SizedBox(height: 265),
-
-                universeText(),
-
-                SizedBox(height: 340),
-                Container(
-                  width: double.infinity,
-                  margin: EdgeInsets.symmetric(horizontal: 49),
-                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 24),
-                  decoration: BoxDecoration(
-                    color: AppColors.red,
-                    borderRadius: BorderRadius.circular(60),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('Explore', style: AppStyles.white20semiBold),
-                      InkWell(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const ExploreEarthPage(),
-                            ),
-                          );
-                        },
-                        child: const Icon(
-                          Icons.arrow_forward,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
+          ),
+          Positioned(
+            bottom: 0,
+            right: 0,
+            left: 0,
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.red,
+                  padding: EdgeInsets.all(16),
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(100),
+                  )
                 ),
-              ],
+                onPressed: () {
+                  Navigator.pushReplacementNamed(context, AppRoutes.homeRoute);
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(AppString.explore, style: AppStyles.white20semiBold),
+                    Icon(Icons.arrow_forward,size: 22,color: AppColors.white,),
+                  ],
+                ),
+              ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
